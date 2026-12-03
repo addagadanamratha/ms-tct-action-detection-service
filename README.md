@@ -8,8 +8,9 @@ and serves it as an *AI-as-a-Service* web application that also installs as a ph
 
 | | |
 |---|---|
-| 🌐 **Live app** | https://namratha-addagada-ms-tct-action-detection.hf.space |
-| 📖 **API docs** | https://namratha-addagada-ms-tct-action-detection.hf.space/docs |
+| ▶️ **Run it yourself** | [Quick start: run ActionLens on your own computer](#quick-start-run-actionlens-on-your-own-computer) (about 10 minutes, no account needed) |
+| 🎬 **Demo video** | *(link to the recorded demo)* |
+| 🌐 **Hosted app** | https://namratha-addagada-ms-tct-action-detection.hf.space (Hugging Face Docker Space; may be paused, since hosting needs a paid plan; use the quick start below) |
 | 🤗 **Model** | https://huggingface.co/namratha-addagada/ms-tct-charades-fusion |
 | 📄 **Paper** | https://arxiv.org/abs/2112.03902 |
 | 💻 **Original code** | https://github.com/dairui01/MS-TCT |
@@ -21,6 +22,55 @@ and serves it as an *AI-as-a-Service* web application that also installs as a ph
   &nbsp;
   <img src="docs/phone_app.png" width="22%" alt="ActionLens installed on an iPhone">
 </p>
+
+---
+
+## Quick start: run ActionLens on your own computer
+
+Tested on macOS and Windows with Python 3.10–3.13 (CPU is enough, no GPU needed). The trained model,
+the 12 demo test videos and the CLIP weights are downloaded automatically from the public Hugging Face
+model repo on the first start, so no Hugging Face account is needed.
+
+**macOS / Linux (Terminal):**
+
+```bash
+git clone https://github.com/addagadanamratha/ms-tct-action-detection-service.git
+git clone --depth 1 https://github.com/dairui01/MS-TCT.git
+cd ms-tct-action-detection-service/server
+python3 -m venv .venv
+source .venv/bin/activate
+pip install torch torchvision
+pip install -r requirements.txt
+export PYTHONPATH=../../MS-TCT
+uvicorn app:app --port 7860
+```
+
+**Windows (PowerShell):**
+
+```powershell
+git clone https://github.com/addagadanamratha/ms-tct-action-detection-service.git
+git clone --depth 1 https://github.com/dairui01/MS-TCT.git
+cd ms-tct-action-detection-service\server
+python -m venv .venv
+.venv\Scripts\activate
+pip install torch torchvision
+pip install -r requirements.txt
+$env:PYTHONPATH = "..\..\MS-TCT"
+uvicorn app:app --port 7860
+```
+
+Then open **http://localhost:7860**:
+
+1. Pick an official Charades test video (e.g. **8SXHK**) and press ▶. The detected actions appear on a
+   timeline under the video, with the ground truth in grey for comparison (8SXHK: 5 of 5 top actions correct).
+2. Scroll down for the text diary, *Search any moment* (try "someone drinking"), the top predicted
+   actions, latency and bandwidth.
+3. Open the **Your own video** tab to upload a clip (first 30 s are analysed; indoors, one person,
+   filmed from the front or side works best).
+
+The first start takes a few minutes (model, demo videos and CLIP are downloaded); later starts take seconds. API docs are at
+http://localhost:7860/docs. To start it again later: `cd` into `server`, activate `.venv`, set
+`PYTHONPATH` as above and run `uvicorn app:app --port 7860`.
 
 ---
 
@@ -55,7 +105,7 @@ All numbers are on the **official Charades test split (1,814 videos)** unless no
 | E3 | I3D RGB, 1024-D (paper's feature type) | 7,811 | 22.72 | 23.19 | test (official code) |
 | E4 | **I3D + CLIP fusion, 1536-D** | 7,811 | **24.36** | **25.06** | test (official code) |
 | **Final (deployed)** | **I3D + CLIP fusion, 1536-D** | 7,027 | **23.60** | **24.27** | **784 held-out training videos** |
-| MS-TCT paper | I3D RGB | full | ~25.4 | – | – |
+| MS-TCT paper (Dai et al., 2022) | I3D RGB | 7,811 | 25.4 | – | – |
 
 \* scored on a 300-video subset of the test split.
 
@@ -65,6 +115,9 @@ All numbers are on the **official Charades test split (1,814 videos)** unless no
   on average **2.69 of the top 5** actions are correct.
 - Segment F1 (overlap of predicted vs. true time ranges, for correctly found actions):
   **0.716 → 0.762** after tuning.
+- **Confidence calibration:** a threshold (score ≥ 0.22) chosen on held-out videos splits the top-5
+  predictions into *likely* and *uncertain*. On the test set, likely predictions are correct **63.4 %**
+  of the time and uncertain ones **41.3 %**; the app fades uncertain actions and leaves them out of the diary.
 - Server latency for a demo video (features already extracted): **~0.5–0.9 s** on the free CPU.
 - Response size: **~4 KB** of JSON; the text diary of a 30 s video is **~250 bytes**, against ~3.7 MB
   for the video itself at 1 Mbit/s.
@@ -118,6 +171,7 @@ pipeline/                 local training pipeline (run on a GPU machine)
   make_plots.py              figures + results table from the training logs
   package_v5.py              exports the model + picks demo videos + uploads to the HF Hub
   tune_segments.py           tunes the segment rule on held-out videos, reports test F1
+  calibrate_confidence.py    picks the likely/uncertain threshold on held-out videos, reports test precision
 server/                   the cloud service (Hugging Face Docker Space)
   app.py                     FastAPI app: prediction, video upload, search
   Dockerfile, requirements.txt
@@ -186,9 +240,8 @@ cd server; python deploy.py # server + web app -> HF Docker Space
 The Space downloads everything it needs from the model repo given by its `MODEL_REPO` variable.
 Docker Spaces require a Hugging Face PRO account; the free CPU hardware is enough.
 
-To run the server locally instead:
-`pip install torch torchvision -r server/requirements.txt`, clone MS-TCT to `/opt/MS-TCT`
-(or edit the path in `app.py`), then `uvicorn app:app --port 7860` inside `server/`.
+To run the same server on your own computer instead, see the
+[Quick start](#quick-start-run-actionlens-on-your-own-computer).
 
 ---
 
@@ -204,7 +257,8 @@ To run the server locally instead:
 | POST | `/api/predict/features` | multipart `file=<.npy [T,1536]>` | prediction from pre-computed features |
 
 ```bash
-curl -X POST https://namratha-addagada-ms-tct-action-detection.hf.space/api/predict/sample \
+# local server (Quick start); for the hosted Space use https://namratha-addagada-ms-tct-action-detection.hf.space
+curl -X POST http://localhost:7860/api/predict/sample \
      -H "Content-Type: application/json" -d '{"video_id": "8SXHK", "top_k": 5}'
 ```
 
@@ -235,7 +289,14 @@ curl -X POST https://namratha-addagada-ms-tct-action-detection.hf.space/api/pred
   crowd-sourced start/end times. Even the best published methods stay below ~30 % mAP.
 - Only the **one scripted actor** is labelled in Charades, so actions of other people in the frame are
   not reported, and the model says *what* happens, not *who* does it.
-- Videos unlike Charades (outdoors, sports, several people) work less well.
+- Videos unlike Charades (outdoors, sports, several people, filmed from behind, very short clips)
+  work less well; such predictions usually fall below the confidence threshold and are shown as uncertain.
+- Timelines are approximate: start/end times are often a few seconds off (segment F1 0.76), partly
+  because Charades' own labels are imprecise.
+- The server runs on CPU: uploads of your own video take several seconds, are limited to 30 s and are
+  processed one at a time; no load testing with many users yet.
+- Hosting the Docker Space needs a paid Hugging Face plan, so the hosted app may be paused; the
+  Quick start runs the identical app locally.
 - One training run per setting; differences under ~0.5 mAP may be noise.
 - Model selection for E1–E4 follows the official code (test set). The final, deployed number uses
   held-out training videos only.
