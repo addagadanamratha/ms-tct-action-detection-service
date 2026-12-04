@@ -9,11 +9,13 @@ and serves it as an *AI-as-a-Service* web application that also installs as a ph
 | | |
 |---|---|
 | ▶️ **Run it yourself** | [Quick start: run ActionLens on your own computer](#quick-start-run-actionlens-on-your-own-computer) (about 10 minutes, no account needed) |
-| 🎬 **Demo video** | *(link to the recorded demo)* |
+| 🎬 **Demo video** | [Watch on Google Drive](https://drive.google.com/file/d/1lkiEaY__8tC81-4tdo0szn-3hMvEtkhM/view?usp=sharing) |
 | 🌐 **Hosted app** | https://namratha-addagada-ms-tct-action-detection.hf.space (Hugging Face Docker Space; may be paused, since hosting needs a paid plan; use the quick start below) |
 | 🤗 **Model** | https://huggingface.co/namratha-addagada/ms-tct-charades-fusion |
 | 📄 **Paper** | https://arxiv.org/abs/2112.03902 |
 | 💻 **Original code** | https://github.com/dairui01/MS-TCT |
+| 📘 **Final report** | [report/Team_7_Final_Report.pdf](report/Team_7_Final_Report.pdf) |
+| 📊 **Slides** | [report/Team_7_Final_Presentation.pdf](report/Team_7_Final_Presentation.pdf) |
 
 **Authors:** Namratha Addagada, Eswar Panta · ITCS 6166 Computer Communication Networks · UNC Charlotte
 
