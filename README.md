@@ -14,8 +14,8 @@ and serves it as an *AI-as-a-Service* web application that also installs as a ph
 | 🤗 **Model** | https://huggingface.co/namratha-addagada/ms-tct-charades-fusion |
 | 📄 **Paper** | https://arxiv.org/abs/2112.03902 |
 | 💻 **Original code** | https://github.com/dairui01/MS-TCT |
-| 📘 **Final report** | [report/Team_7_Final_Report.pdf](report/Team_7_Final_Report.pdf) |
-| 📊 **Slides** | [report/Team_7_Final_Presentation.pdf](report/Team_7_Final_Presentation.pdf) |
+| 📘 **Final report** | [docs/Team_7_Final_Report.pdf](docs/Team_7_Final_Report.pdf) |
+| 📊 **Slides** | [docs/Team_7_Final_Presentation.pdf](docs/Team_7_Final_Presentation.pdf) |
 
 **Authors:** Namratha Addagada, Eswar Panta · ITCS 6166 Computer Communication Networks · UNC Charlotte
 
