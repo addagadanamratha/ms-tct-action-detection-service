@@ -17,7 +17,7 @@ and serves it as an *AI-as-a-Service* web application that also installs as a ph
 | 📘 **Final report** | [docs/Team_7_Final_Report.pdf](docs/Team_7_Final_Report.pdf) |
 | 📊 **Slides** | [docs/Team_7_Final_Presentation.pdf](docs/Team_7_Final_Presentation.pdf) |
 
-**Authors:** Namratha Addagada, Eswar Panta · ITCS 6166 Computer Communication Networks · UNC Charlotte
+**Authors:** Namratha Addagada · ITCS 6166 Computer Communication Networks · UNC Charlotte
 
 <p align="center">
   <img src="docs/app_desktop.png" width="62%" alt="ActionLens web app">
